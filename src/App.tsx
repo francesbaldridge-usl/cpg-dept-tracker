@@ -41,7 +41,7 @@ async function dbDelete(ids) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const STAFF = [
-  "Amita Singh","Frances Baldridge","Garrett Mitchell","Julian Crockett",
+  "Amita Singh","Frances Baldridge","Julian Crockett",
   "Kendra Hodgdon","Kevin Couture","Ryan Halter","Steven Bell",
 ];
 
