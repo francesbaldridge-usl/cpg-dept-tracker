@@ -68,6 +68,7 @@ const INTERNAL_RECIPIENTS = {
   "Consumer Products":   ["Miscellaneous","Onboarding"],
   "Ticketing":           ["Miscellaneous","League Operations","Expansion","Onboarding"],
   "League Initiatives":  ["League Operations","Expansion"],
+  "Misc. Advisement":    ["Miscellaneous","League Operations","Expansion","Onboarding"],
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -80,6 +81,7 @@ const DEPT_CONFIG = {
   "Consumer Products":  { color:"#B45309", light:"#FFFBEB", border:"#FDE68A", emoji:"🛍️", hasToggle:true  },
   "Ticketing":          { color:"#047857", light:"#F0FDF4", border:"#A7F3D0", emoji:"🎟️", hasToggle:true  },
   "League Initiatives": { color:"#4338CA", light:"#EEF2FF", border:"#C7D2FE", emoji:"🏛️", hasToggle:true },
+  "Misc. Advisement":   { color:"#0F766E", light:"#F0FDFA", border:"#99F6E4", emoji:"🧭", hasToggle:true },
 };
 
 const ALL_DEPT_NAMES = Object.keys(DEPT_CONFIG);
@@ -116,6 +118,7 @@ function normalizeDept(dept) {
   const MAP = {
     "Corporate Partnerships":"Corp Partnerships","Corp. Partnerships":"Corp Partnerships",
     "Institutional Strategy":"League Initiatives",
+    "Misc Advisement":"Misc. Advisement","Miscellaneous Advisement":"Misc. Advisement",
   };
   return MAP[String(dept).trim()] || String(dept).trim();
 }
@@ -219,6 +222,14 @@ const FALLBACK_DEPT_ITEMS = {
       {name:"Strategic Planning Session",rate:750,cat:"Strategy",index_score:4,recurring:false,examples:["League strategy session","Annual planning meeting"]},
       {name:"Institutional Advisory",rate:75,cat:"Advisory",index_score:1,recurring:true,examples:["Leadership advisory","Governance guidance"]},
       {name:"Cross-Department Initiative",rate:500,cat:"Strategy",index_score:4,recurring:false,examples:["Cross-functional project","League-wide initiative"]},
+    ],
+  },
+  "Misc. Advisement": {
+    external:[
+      {name:"Club Advisory Call",rate:75,cat:"Advisory",index_score:1,recurring:true,examples:["Ad hoc club question","General advisory call"]},
+    ],
+    internal:[
+      {name:"General Advisory",rate:75,cat:"Advisory",index_score:1,recurring:true,examples:["Ad hoc internal request","General guidance"]},
     ],
   },
 };
@@ -1923,7 +1934,7 @@ function Dashboard({ log, onExport, clubsByLeague, clubClusters }) {
 
   const LEAGUES = ["all","Championship","League One","Super League","Expansion"];
   const LEAGUE_COLORS = {"Championship":"#b28350","League One":"#00becc","Super League":"#ff8533","Expansion":"#B45309","all":"#011e5c"};
-  const DEPT_COLORS = {"Corp Partnerships":"#7C3AED","Marketing":"#0369A1","Consumer Products":"#B45309","Ticketing":"#047857","League Initiatives":"#4338CA","General":"#475569"};
+  const DEPT_COLORS = {"Corp Partnerships":"#7C3AED","Marketing":"#0369A1","Consumer Products":"#B45309","Ticketing":"#047857","League Initiatives":"#4338CA","Misc. Advisement":"#0F766E","General":"#475569"};
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const availableYears = [...new Set((log||[]).map(e=>new Date(e.ts).getFullYear()))].sort((a,b)=>b-a);
 
@@ -2857,6 +2868,7 @@ const NAV_ITEMS = [
   { id:"Consumer Products",  label:"Consumer Products",  emoji:"🛍️",  group:"dept" },
   { id:"Ticketing",          label:"Ticketing",          emoji:"🎟️",  group:"dept" },
   { id:"League Initiatives", label:"League Initiatives", emoji:"🏛️",  group:"dept" },
+  { id:"Misc. Advisement",   label:"Misc. Advisement",   emoji:"🧭",  group:"dept" },
 ];
 
 function AppNav({ activeTab, setActiveTab, loading }) {
